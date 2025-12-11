@@ -1,0 +1,58 @@
+[
+  {
+    "id": "poultry_ibd_01",
+    "category": "Poultry – Lesions",
+    "topic": "IBD",
+    "difficulty": "Easy",
+    "question": "Which lesion is most characteristic of Infectious Bursal Disease (Gumboro)?",
+    "option_a": "Button ulcers in cecal tonsils",
+    "option_b": "Enlarged, oedematous bursa with gelatinous transudate",
+    "option_c": "Caseous plugs in trachea",
+    "option_d": "Swollen kidneys with urate deposits",
+    "correct_option": "B",
+    "explanation": "IBD classically causes an enlarged, oedematous bursa with gelatinous transudate in the acute phase.",
+    "tags": "IBD;bursa;Gumboro;lesion"
+  },
+  {
+    "id": "poultry_nd_01",
+    "category": "Poultry – Clinical Signs",
+    "topic": "Newcastle Disease",
+    "difficulty": "Easy",
+    "question": "Which combination of signs best fits velogenic Newcastle Disease in poultry?",
+    "option_a": "Mild respiratory signs only",
+    "option_b": "Greenish diarrhoea, respiratory distress, nervous signs and high mortality",
+    "option_c": "Only lameness with swollen joints",
+    "option_d": "Sudden death with no lesions",
+    "correct_option": "B",
+    "explanation": "Velogenic ND shows severe depression, greenish diarrhoea, respiratory and nervous signs with high mortality.",
+    "tags": "ND;velogenic;green diarrhoea;nervous signs"
+  },
+  {
+    "id": "med_heart_01",
+    "category": "Medicine",
+    "topic": "Cardiology",
+    "difficulty": "Easy",
+    "question": "Which drug is commonly used as first-line diuretic therapy for congestive heart failure in dogs?",
+    "option_a": "Furosemide",
+    "option_b": "Atropine",
+    "option_c": "Enrofloxacin",
+    "option_d": "Ivermectin",
+    "correct_option": "A",
+    "explanation": "Furosemide is the most widely used loop diuretic for CHF management in dogs.",
+    "tags": "CHF;furosemide;diuretic;dog"
+  },
+  {
+    "id": "surg_fract_01",
+    "category": "Surgery",
+    "topic": "Orthopedics",
+    "difficulty": "Medium",
+    "question": "Which fixation method is most appropriate for a mid-shaft femur fracture in a medium-sized dog?",
+    "option_a": "External bandage only",
+    "option_b": "Intramedullary pin with cerclage wires",
+    "option_c": "Skin sutures only",
+    "option_d": "No fixation, cage rest alone",
+    "correct_option": "B",
+    "explanation": "Mid-shaft femur fractures in dogs usually require internal fixation such as IM pin with cerclage or plate fixation.",
+    "tags": "fracture;IM pin;cerclage;femur;dog"
+  }
+]

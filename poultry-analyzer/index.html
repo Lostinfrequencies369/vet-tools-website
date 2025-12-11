@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Poultry Analyzer – Atlas Index</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020617">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    header {
+      padding: 16px 24px;
+      background: #020617;
+      border-bottom: 1px solid #111827;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .search-wrapper {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .pill-info {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      background: rgba(15,23,42,0.9);
+    }
+
+    main {
+      padding: 14px 14px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .stats-bar span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #111827;
+    }
+
+    .filter-panel {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #111827;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .filter-group label {
+      display: block;
+      margin-bottom: 4px;
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+
+    .filter-select {
+      width: 100%;
+      min-height: 70px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .filter-hint {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .alphabet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .alphabet-btn {
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      cursor: pointer;
+      line-height: 22px;
+      user-select: none;
+      background: #020617;
+      color: #9ca3af;
+      transition: all 0.12s ease;
+    }
+
+    .alphabet-btn:hover {
+      border-color: #e5e7eb;
+    }
+
+    .alphabet-btn.active {
+      background: #22c55e;
+      color: #022c22;
+      border-color: #22c55e;
+      font-weight: 700;
+    }
+
+    .results-info {
+      font-size: 0.85rem;
+      margin: 4px 0 12px;
+      color: #9ca3af;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.9);
+      border-color: #22c55e;
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #020617;
+      position: relative;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid #4b5563;
+      color: #e5e7eb;
+    }
+
+    .card-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin: 0;
+    }
+
+    .card-lesions {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #d1d5db;
+    }
+
+    .chip-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    .no-results {
+      margin-top: 30px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      background: #020617;
+      border-radius: 18px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.95);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr);
+    }
+
+    @media (max-width: 800px) {
+      .modal {
+        grid-template-columns: 1fr;
+        max-height: 95vh;
+      }
+    }
+
+    .modal-img-wrapper {
+      background: #020617;
+      border-right: 1px solid #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+    }
+
+    .modal-img-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-subtitle {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .modal-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    .modal-findings {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: rgba(15,23,42,0.9);
+      color: #9ca3af;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .image-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+
+    .image-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: transparent;
+      opacity: 0.4;
+    }
+
+    .image-dot.active {
+      background: #22c55e;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="title">Poultry Analyzer – Atlas Index</h1>
+  <p class="subtitle">
+    Identify diseases by clinical signs, gross lesions, or free-text search (disease, organ, parasite, lesion, etc.).
+  </p>
+
+  <div class="search-wrapper">
+    <input
+      id="searchInput"
+      type="text"
+      class="search-input"
+      placeholder="Free search: type any sign / lesion / disease / organ / bird / parasite…"
+    >
+    <span class="pill-info">
+      Live Search • Clinical Signs Filter • Lesion Filter • A–Z Index
+    </span>
+  </div>
+</header>
+
+<main>
+  <div class="top-bar">
+    <div class="stats-bar">
+      <span id="totalCount">Total diseases: 0</span>
+      <span id="visibleCount">Visible: 0</span>
+      <span id="activeFilters">Active filters: None</span>
+    </div>
+
+    <div class="filter-panel">
+      <div class="filter-group">
+        <label for="clinicalSignsSelect">Identify by Clinical Signs (multi-select)</label>
+        <select id="clinicalSignsSelect" class="filter-select" multiple>
+          <option value="depression">Depression</option>
+          <option value="ruffled-feathers">Ruffled feathers</option>
+          <option value="green-diarrhoea">Green diarrhoea</option>
+          <option value="bloody-diarrhoea">Bloody diarrhoea</option>
+          <option value="respiratory-distress">Respiratory distress</option>
+          <option value="coughing">Coughing</option>
+          <option value="sneezing">Sneezing</option>
+          <option value="nervous-signs">Nervous signs (torticollis, tremors)</option>
+          <option value="lameness">Lameness / leg weakness</option>
+          <option value="paralysis">Paralysis</option>
+          <option value="cyanosis-comb-wattle">Cyanosis of comb and wattles</option>
+        </select>
+        <div class="filter-hint">
+          Use Ctrl/Cmd + click to select or deselect multiple clinical signs.
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label for="lesionSelect">Identify by Lesions (multi-select)</label>
+        <select id="lesionSelect" class="filter-select" multiple>
+          <option value="bursa-enlarged">Enlarged oedematous bursa</option>
+          <option value="proventricular-petechiae">Petechiae on proventricular glands</option>
+          <option value="cecalt-tonsil-ulcers">Ulcers in cecal tonsils</option>
+          <option value="liver-necrotic-foci">Necrotic foci in liver</option>
+          <option value="haemorrhagic-enteritis">Haemorrhagic enteritis</option>
+          <option value="muscle-petechiae">Muscle petechiae</option>
+          <option value="ascites">Ascites / fluid in abdomen</option>
+          <option value="pericarditis">Fibrinous pericarditis</option>
+          <option value="air-sacculitis">Air sacculitis</option>
+          <option value="skin-nodules">Skin nodules / scabs</option>
+        </select>
+        <div class="filter-hint">
+          Selected lesions must be present in the disease lesion list to match.
+        </div>
+      </div>
+    </div>
+
+    <div class="alphabet-bar" id="alphabetBar">
+      <!-- A–Z buttons filled by JS -->
+    </div>
+
+    <div class="results-info" id="resultsInfo">
+      Use search, clinical signs, lesions or A–Z to narrow down diseases.
+    </div>
+  </div>
+
+  <div id="diseaseGrid" class="grid">
+    <!-- Cards rendered by JS -->
+  </div>
+
+  <div id="noResults" class="no-results" style="display:none;">
+    No disease matched current filters. Try removing some filters or changing the search.
+  </div>
+</main>
+
+<!-- Detail Modal -->
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-img-wrapper">
+      <img id="modalImage" src="" alt="Disease Image">
+      <div id="modalImageDots" class="image-dots"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title-row">
+        <h2 id="modalTitle" class="modal-title">Disease Name</h2>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <p id="modalSubtitle" class="modal-subtitle">Species / System / Category</p>
+
+      <div class="tag-row" id="modalTags"></div>
+
+      <div>
+        <div class="section-label">Key Gross Lesions</div>
+        <ul id="modalLesions" class="modal-list"></ul>
+      </div>
+
+      <div>
+        <div class="section-label">Clinical Signs</div>
+        <ul id="modalClinicalSigns" class="modal-list"></ul>
+      </div>
+
+      <div>
+        <div class="section-label">Interpretation / Findings</div>
+        <p id="modalFindings" class="modal-findings"></p>
+      </div>
+
+      <p class="footer-note">
+        Always correlate with flock history, age, management and confirmatory tests (PCR / culture / histopathology).
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

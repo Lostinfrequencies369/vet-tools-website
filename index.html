@@ -1,0 +1,327 @@
+!DOCTYPE html
+html lang=en
+head
+  meta charset=UTF-8 
+  titleDr. Ankit Malik – Veterinary Tools Suitetitle
+  meta name=viewport content=width=device-width, initial-scale=1.0 
+  style
+    {
+      box-sizingborder-box;
+      font-familysystem-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;
+    }
+    body{
+      margin0;
+      padding0;
+      background#020617;
+      color#e5e7eb;
+    }
+    .shell{
+      min-height100vh;
+      displayflex;
+      flex-directioncolumn;
+    }
+    header{
+      padding18px 20px;
+      border-bottom1px solid #111827;
+      backgroundradial-gradient(circle at top left,#1f2937,#020617);
+      box-shadow0 4px 14px rgba(0,0,0,.7);
+    }
+    .header-inner{
+      max-width1100px;
+      margin0 auto;
+      displayflex;
+      justify-contentspace-between;
+      align-itemsflex-start;
+      gap10px;
+      flex-wrapwrap;
+    }
+    .title-block h1{
+      margin0;
+      font-size1.4rem;
+      letter-spacing.08em;
+      text-transformuppercase;
+    }
+    .title-block p{
+      margin4px 0 0;
+      font-size.85rem;
+      color#9ca3af;
+    }
+    .nav-chips{
+      displayflex;
+      flex-wrapwrap;
+      gap6px;
+      font-size.75rem;
+    }
+    .nav-chip{
+      padding4px 10px;
+      border-radius999px;
+      border1px solid #374151;
+      backgroundrgba(15,23,42,.9);
+      color#e5e7eb;
+      text-decorationnone;
+      cursorpointer;
+      transitionall .12s ease;
+    }
+    .nav-chiphover{
+      border-color#22c55e;
+      color#bbf7d0;
+    }
+
+    main{
+      flex1;
+      padding18px 14px 26px;
+    }
+    .main-inner{
+      max-width1100px;
+      margin0 auto;
+    }
+
+    .hero{
+      margin-bottom18px;
+    }
+    .hero-title{
+      margin0 0 6px;
+      font-size1.4rem;
+      font-weight600;
+    }
+    .hero-sub{
+      margin0 0 10px;
+      font-size.9rem;
+      color#9ca3af;
+      max-width640px;
+    }
+    .hero-actions{
+      displayflex;
+      flex-wrapwrap;
+      gap8px;
+      margin-top8px;
+    }
+    .btn{
+      padding8px 14px;
+      border-radius999px;
+      border1px solid #22c55e;
+      background#16a34a;
+      color#022c22;
+      font-size.85rem;
+      font-weight600;
+      cursorpointer;
+      text-decorationnone;
+      displayinline-flex;
+      align-itemscenter;
+      gap6px;
+      box-shadow0 8px 25px rgba(22,163,74,.4);
+      transitiontransform .1s ease,box-shadow .1s ease,background .1s ease;
+    }
+    .btnhover{
+      background#22c55e;
+      transformtranslateY(-1px);
+      box-shadow0 10px 30px rgba(22,163,74,.5);
+    }
+    .btn-secondary{
+      border-color#374151;
+      backgroundrgba(15,23,42,.9);
+      color#e5e7eb;
+      box-shadownone;
+    }
+    .btn-secondaryhover{
+      border-color#22c55e;
+    }
+
+    .tools-section-title{
+      margin10px 0 6px;
+      font-size1.05rem;
+      font-weight600;
+    }
+    .tools-section-sub{
+      margin0 0 10px;
+      font-size.84rem;
+      color#9ca3af;
+    }
+
+    .tool-grid{
+      displaygrid;
+      grid-template-columnsrepeat(auto-fit,minmax(250px,1fr));
+      gap14px;
+    }
+    .tool-card{
+      border-radius16px;
+      border1px solid #111827;
+      backgroundradial-gradient(circle at top left,#111827,#020617);
+      padding14px 14px 12px;
+      box-shadow0 8px 24px rgba(0,0,0,.7);
+      displayflex;
+      flex-directioncolumn;
+      gap8px;
+    }
+    .tool-label{
+      font-size.75rem;
+      text-transformuppercase;
+      letter-spacing.08em;
+      color#9ca3af;
+    }
+    .tool-name{
+      margin0;
+      font-size1rem;
+      font-weight600;
+    }
+    .tool-desc{
+      margin0;
+      font-size.8rem;
+      color#d1d5db;
+    }
+    .tool-meta{
+      displayflex;
+      flex-wrapwrap;
+      gap6px;
+      font-size.7rem;
+      color#9ca3af;
+    }
+    .tool-meta span{
+      padding3px 8px;
+      border-radius999px;
+      border1px solid #374151;
+      backgroundrgba(15,23,42,.9);
+    }
+    .tool-actions{
+      margin-top6px;
+      displayflex;
+      flex-wrapwrap;
+      gap6px;
+    }
+    .tool-card.disabled{
+      opacity.6;
+      border-styledashed;
+    }
+
+    footer{
+      padding10px 14px 16px;
+      border-top1px solid #111827;
+      font-size.75rem;
+      color#6b7280;
+      text-aligncenter;
+      background#020617;
+    }
+
+    @media(max-width600px){
+      .hero-title{font-size1.2rem;}
+    }
+  style
+head
+body
+  div class=shell
+    header
+      div class=header-inner
+        div class=title-block
+          h1DR. ANKIT MALIK – VETERINARY TOOLSh1
+          pClinical decision support suite Pet Analyzer • Reports Tool • Poultry Analyzerp
+        div
+        nav class=nav-chips
+          a class=nav-chip href=#heroHomea
+          a class=nav-chip href=#toolsToolsa
+          a class=nav-chip href=#aboutAbouta
+        nav
+      div
+    header
+
+    main
+      div class=main-inner
+        !-- HERO --
+        section id=hero class=hero
+          h2 class=hero-titleOne-stop clinical tools hub for everyday practice.h2
+          p class=hero-sub
+            Quickly screen pets, interpret lab reports, and use a colour atlas–style Poultry Analyzer
+            based on clinical signs and gross lesions.
+          p
+          div class=hero-actions
+            a class=btn href=poultry-analyzerindex.htmlOpen Poultry Analyzera
+            a class=btn btn-secondary href=#toolsView all toolsa
+          div
+        section
+
+        !-- TOOLS DASHBOARD --
+        section id=tools
+          h3 class=tools-section-titleAvailable toolsh3
+          p class=tools-section-sub
+            Start with Poultry Analyzer (fully functional). Pet Analyzer and Reports Tool can be enabled as
+            you build their logic.
+          p
+
+          div class=tool-grid
+            !-- PET ANALYZER CARD --
+            article class=tool-card
+              div class=tool-labelTool 01div
+              h4 class=tool-namePet Analyzerh4
+              p class=tool-desc
+                Symptom-based triage for dogs and cats. Select species, key clinical signs and get a short
+                problem list with possible differentials.
+              p
+              div class=tool-meta
+                spanCompanion animalsspan
+                spanSymptom ➜ differentialspan
+                spanComing soon (Beta)span
+              div
+              div class=tool-actions
+                a class=btn btn-secondary href=pet-analyzerindex.htmlOpen (Coming Soon)a
+              div
+            article
+
+            !-- REPORTS TOOL CARD --
+            article class=tool-card
+              div class=tool-labelTool 02div
+              h4 class=tool-nameReports Analyzerh4
+              p class=tool-desc
+                Enter or upload lab values (CBC, biochemistry, etc.) and compare with species-specific reference
+                ranges to get a structured interpretation.
+              p
+              div class=tool-meta
+                spanLab reportsspan
+                spanReference rangesspan
+                spanTrend-based commentsspan
+              div
+              div class=tool-actions
+                a class=btn btn-secondary href=reports-analyzerindex.htmlOpen (Coming Soon)a
+              div
+            article
+
+            !-- POULTRY ANALYZER CARD --
+            article class=tool-card
+              div class=tool-labelTool 03div
+              h4 class=tool-namePoultry Analyzer (Atlas)h4
+              p class=tool-desc
+                Colour atlas–style tool for poultry diseases. Identify conditions by clinical signs, gross lesions
+                and free-text search; view images and key findings.
+              p
+              div class=tool-meta
+                spanPoultryspan
+                spanSigns + Lesionsspan
+                spanAtlas indexspan
+              div
+              div class=tool-actions
+                a class=btn href=poultry-analyzerindex.htmlOpen Poultry Analyzera
+              div
+            article
+          div
+        section
+
+        !-- ABOUT  FOOTNOTE SECTION --
+        section id=about style=margin-top24px;
+          h3 class=tools-section-titleAbout this suiteh3
+          p class=tools-section-sub
+            This site is a work-in-progress clinical toolkit built for quick, point-of-care support.
+            Always correlate tool outputs with full clinical examination and confirmatory diagnostics.
+          p
+        section
+      div
+    main
+
+    footer
+      © span id=yearSpanspan Dr. Ankit Malik – Veterinary Tools Suite. This is a clinical aid and
+      not a substitute for professional judgement.
+    footer
+  div
+
+  script
+    document.getElementById(yearSpan).textContent = new Date().getFullYear();
+  script
+body
+html
